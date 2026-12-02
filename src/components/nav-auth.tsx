@@ -13,8 +13,14 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { fetchERPNotifications, markAllERPNotificationsRead, type ERPNotification } from "@/lib/api";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 
+// No accounts while pickups are paused, so no Login / My Bookings menu
 export function NavAuth() {
+  return OPERATIONS_PAUSED ? null : <NavAuthMenu />;
+}
+
+function NavAuthMenu() {
   const { user, profile, session, loading, signOut } = useAuth();
   const navigate = useNavigate();
 

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase, type Profile } from "@/lib/supabase";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 
 type AuthContextType = {
   user: User | null;
@@ -30,6 +31,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
+    // No Supabase while pickups are paused: everyone is a signed-out visitor
+    if (OPERATIONS_PAUSED) {
+      setLoading(false);
+      return;
+    }
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);

@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Phone, Mail, MapPin, MessageSquare, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/seo";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
@@ -72,6 +73,15 @@ function ContactPage() {
           <div className="space-y-4">
             <h2 className="text-xl font-bold tracking-tight text-foreground">How Can We Help You?</h2>
             <ul className="space-y-3.5 text-sm text-muted-foreground">
+              {OPERATIONS_PAUSED ? (
+              <li className="flex items-start gap-2">
+                <span className="h-2 w-2 rounded-full bg-primary mt-2 shrink-0" />
+                <div>
+                  <strong className="text-foreground">Pickups:</strong> We're not taking bookings right now. Message us on WhatsApp with any questions.
+                </div>
+              </li>
+              ) : (
+              <>
               <li className="flex items-start gap-2">
                 <span className="h-2 w-2 rounded-full bg-primary mt-2 shrink-0" />
                 <div>
@@ -98,6 +108,8 @@ function ContactPage() {
                   <strong className="text-foreground">Cancel or Reschedule:</strong> WhatsApp us or modify your booking in the dashboard at least 2 hours before the window.
                 </div>
               </li>
+              </>
+              )}
               <li className="flex items-start gap-2">
                 <span className="h-2 w-2 rounded-full bg-primary mt-2 shrink-0" />
                 <div>

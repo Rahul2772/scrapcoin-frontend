@@ -4,6 +4,8 @@ import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { NavAuth } from "./nav-auth";
 import { Menu, X } from "lucide-react";
+import { WhatsAppIcon, WhatsAppLink } from "./whatsapp-button";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 
 const NAV_LINKS = [
   { to: "/about", label: "About" },
@@ -22,7 +24,9 @@ export function Header() {
         className="w-full text-white text-center py-2 px-4 text-[11px] sm:text-xs font-semibold flex items-center justify-center shrink-0 z-50"
         style={{ backgroundColor: "#1a6b3a", minHeight: "36px" }}
       >
-        🎉 Now serving Noida, Greater Noida &amp; Indirapuram — Book your pickup today
+        {OPERATIONS_PAUSED
+          ? "Pickups are paused for now. Message us on WhatsApp for any questions."
+          : "🎉 Now serving Noida, Greater Noida & Indirapuram — Book your pickup today"}
       </div>
 
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -48,6 +52,14 @@ export function Header() {
 
           {/* Desktop right actions */}
           <div className="hidden md:flex items-center gap-3">
+            {OPERATIONS_PAUSED ? (
+              <WhatsAppLink>
+                <Button size="sm" className="rounded-full shadow-sm cursor-pointer bg-emerald-600 hover:bg-emerald-700">
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Chat on WhatsApp
+                </Button>
+              </WhatsAppLink>
+            ) : (
             <Link to="/" hash="booking">
               <Button
                 size="sm"
@@ -62,6 +74,7 @@ export function Header() {
                 Schedule a Pickup
               </Button>
             </Link>
+            )}
             <NavAuth />
 
           </div>
@@ -95,6 +108,14 @@ export function Header() {
               </Link>
             ))}
             <div className="mt-2 pt-2 border-t border-border/40">
+              {OPERATIONS_PAUSED ? (
+                <WhatsAppLink className="block">
+                  <Button size="sm" className="w-full rounded-full shadow-sm cursor-pointer bg-emerald-600 hover:bg-emerald-700">
+                    <WhatsAppIcon className="h-4 w-4" />
+                    Chat on WhatsApp
+                  </Button>
+                </WhatsAppLink>
+              ) : (
               <Link to="/" hash="booking">
                 <Button
                   size="sm"
@@ -110,6 +131,7 @@ export function Header() {
                   Schedule a Pickup
                 </Button>
               </Link>
+              )}
             </div>
           </div>
         )}

@@ -45,6 +45,8 @@ import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { BrandLogo } from "@/components/brand-logo";
 import { WhatsAppFAB, WhatsAppLink } from "@/components/whatsapp-button";
+import { PickupsPausedCard } from "@/components/PickupsPaused";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 import { createBooking } from "@/lib/api";
 import { loadImpact } from "@/lib/impact";
 import { NavAuth } from "./__root";
@@ -370,13 +372,15 @@ function Index() {
               recycling done the right way.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Button
-                size="lg"
-                className="rounded-full px-7 shadow-lg cursor-pointer"
-                onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                Schedule a Pickup
-              </Button>
+              {!OPERATIONS_PAUSED && (
+                <Button
+                  size="lg"
+                  className="rounded-full px-7 shadow-lg cursor-pointer"
+                  onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
+                >
+                  Schedule a Pickup
+                </Button>
+              )}
               <Link to="/rates">
                 <Button size="lg" variant="outline" className="rounded-full px-6 cursor-pointer">
                   Check Scrap Rates
@@ -556,6 +560,7 @@ function Index() {
 
       {/* ─── Unified Booking Flow: Estimate → Book in one section ─── */}
       <section id="booking" className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
+        {OPERATIONS_PAUSED ? <PickupsPausedCard /> : <>
         <div className="text-center mb-10">
           <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-600">
             💰 Instant estimate → Free pickup — no sign-up needed
@@ -1079,6 +1084,7 @@ function Index() {
             </div>
           </form>
         )}
+        </>}
       </section>
 
 
@@ -1185,12 +1191,20 @@ function Index() {
           bookingInView && "hidden",
         )}
       >
-        <Button
-          onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
-          className="w-full rounded-full h-12 shadow-lg shadow-primary/20 text-base font-bold cursor-pointer"
-        >
-          📅 Book Free Pickup
-        </Button>
+        {OPERATIONS_PAUSED ? (
+          <WhatsAppLink className="block">
+            <Button className="w-full rounded-full h-12 shadow-lg text-base font-bold cursor-pointer bg-emerald-600 hover:bg-emerald-700">
+              Pickups paused · Chat on WhatsApp
+            </Button>
+          </WhatsAppLink>
+        ) : (
+          <Button
+            onClick={() => document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" })}
+            className="w-full rounded-full h-12 shadow-lg shadow-primary/20 text-base font-bold cursor-pointer"
+          >
+            📅 Book Free Pickup
+          </Button>
+        )}
       </div>
     </div>
   );

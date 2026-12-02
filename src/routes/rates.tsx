@@ -8,6 +8,8 @@ import { NavAuth } from "./__root";
 import { Footer } from "@/components/Footer";
 import { pageHead } from "@/lib/seo";
 import { CATALOG, formatRatesAsOf } from "@/lib/rates";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
+import { WhatsAppIcon, WhatsAppLink } from "@/components/whatsapp-button";
 
 export const Route = createFileRoute("/rates")({
   head: () =>
@@ -101,12 +103,21 @@ function RatesPage() {
               className="pl-9 rounded-xl border border-border bg-card"
             />
           </div>
-          <Link to="/" hash="booking">
-            <Button size="sm" className="rounded-xl cursor-pointer">
-              <Calendar className="h-3.5 w-3.5 mr-1.5" />
-              Book Free Pickup
-            </Button>
-          </Link>
+          {OPERATIONS_PAUSED ? (
+            <WhatsAppLink>
+              <Button size="sm" className="rounded-xl cursor-pointer bg-emerald-600 hover:bg-emerald-700">
+                <WhatsAppIcon className="h-3.5 w-3.5 mr-1.5" />
+                Pickups paused · WhatsApp us
+              </Button>
+            </WhatsAppLink>
+          ) : (
+            <Link to="/" hash="booking">
+              <Button size="sm" className="rounded-xl cursor-pointer">
+                <Calendar className="h-3.5 w-3.5 mr-1.5" />
+                Book Free Pickup
+              </Button>
+            </Link>
+          )}
         </div>
 
         {/* Category filter pills */}

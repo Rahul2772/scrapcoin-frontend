@@ -113,6 +113,7 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 import { consumeLastCapturedError } from "./lib/error-capture";
+import { OPERATIONS_PAUSED, PAUSED_MESSAGE } from "./lib/operations";
 import { renderErrorPage } from "./lib/error-page";
 
 type ServerEntry = {
@@ -227,6 +228,12 @@ export default {
     // This avoids the SSR handler which has no route for API calls and would
     // hang or crash on PUT/DELETE requests.
     if (pathname.startsWith("/api/")) {
+      if (OPERATIONS_PAUSED) {
+        return Response.json(
+          { success: false, message: PAUSED_MESSAGE },
+          { status: 503, headers: { "Retry-After": "86400" } },
+        );
+      }
       const proxiedUrl = `https://api.scrapco.in${pathname}${new URL(request.url).search}`;
       // Clone the request to the new URL, preserving method/headers/body
       const proxiedRequest = new Request(proxiedUrl, {

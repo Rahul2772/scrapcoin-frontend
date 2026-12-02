@@ -1,4 +1,5 @@
 import { fetchCircularImpact, type CircularImpact } from "@/lib/api";
+import { OPERATIONS_PAUSED } from "@/lib/operations";
 
 // Last known totals (3 Nov 2026), shown only if the API is slow or down
 export const FALLBACK_IMPACT: CircularImpact = {
@@ -15,6 +16,7 @@ export const FALLBACK_IMPACT: CircularImpact = {
 /** Route loader for the homepage and /impact, so both pages render the same
  *  live total server-side instead of a hardcoded number. */
 export async function loadImpact(): Promise<CircularImpact> {
+  if (OPERATIONS_PAUSED) return FALLBACK_IMPACT; // no backend to ask
   try {
     return await fetchCircularImpact(AbortSignal.timeout(2500));
   } catch {

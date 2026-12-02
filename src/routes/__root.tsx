@@ -7,8 +7,11 @@ import {
   HeadContent,
   Scripts,
   useNavigate,
+  useRouterState,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { PickupsPausedPage } from "@/components/PickupsPaused";
+import { OPERATIONS_PAUSED, needsBackend } from "@/lib/operations";
 import { toast } from "sonner";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -230,11 +233,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <Outlet />
+        {OPERATIONS_PAUSED && needsBackend(pathname) ? <PickupsPausedPage /> : <Outlet />}
       </AuthProvider>
     </QueryClientProvider>
   );
